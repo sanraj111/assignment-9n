@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vecta Corp — Selectors & Commands (Fixed + Fallback)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles/index-normalize.css" />
+  <link rel="stylesheet" href="styles/index-styles.css" />
+  
+<script src="jquery-3.7.1.min.js"></script>
+<script>
+(function ensureJQ(){
+  if (typeof window.jQuery === 'undefined') {
+    console.warn('[Dev Fallback] Local jQuery not found. Loading CDN for testing only...');
+    var s = document.createElement('script');
+    s.src = 'https://code.jquery.com/jquery-3.7.1.min.js';
+    s.onload = function(){ console.log('CDN jQuery loaded.'); initApp(); };
+    document.head.appendChild(s);
+  } else {
+    initApp();
+  }
+})();
+</script>
+
+  <script>
+  function initApp(){
+    // ===== Part 1 =====
+    $(function(){ 
+      console.log('jQuery ready — Part 1 init');
+
+      var $h2s = $('section h2, aside h2');
+      $h2s.css({
+        border: '1px solid #000',
+        color: '#CC1C0D',
+        padding: '3px 0 3px 20px',
+        'background-color': '#DFE3E6'
+      });
+      $h2s.css('border-top-right-radius','5px')
+          .css('border-bottom-left-radius','5px');
+      console.log('Headings styled:', $h2s.length);
+
+      $('nav li').addClass('navigation');
+      $('.navigation').css({
+        border: '1px solid #929CA4',
+        color: '#CC1C0D',
+        padding: '3px 0 3px 20px',
+        'background-color': '#DFE3E6'
+      });
+      console.log('Navigation styled');
+
+      $('main > section p').removeClass('vprospect vconvert vretain');
+      console.log('Removed classes from section paragraphs');
+
+      $('aside p').filter(function(){ return $(this).text().trim() === 'President'; })
+                  .append('<br>Chevy Dealers Association');
+      console.log('Added association after President');
+
+      $('aside p').first().wrapInner('<q></q>');
+      console.log('Wrapped testimonial with <q>');
+    });
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <header><h1>Vecta Corporation</h1></header>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <h2>Our Solutions</h2>
+      <p class="vprospect">vProspect 2.0 — Target the right prospects and convert more leads.</p>
+      <p class="vconvert">vConvert 2.0 — Create smooth onboarding and activation funnels.</p>
+      <p class="vretain">vRetain 1.0 — Improve loyalty and grow revenue.</p>
+    </section>
+
+    <aside>
+      <h2>Client Testimonials</h2>
+      <p>We have partnered with Vecta Corporation for years and consistently seen measurable gains in revenue and reach.</p>
+      <p>Iona Ford</p>
+      <p>President</p>
+    </aside>
+
+    <footer>&copy; Vecta Corp</footer>
+  </main>
+</body>
+</html>

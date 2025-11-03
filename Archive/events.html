@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Events — Fixed + Fallback</title>
+  <link rel="stylesheet" href="styles/events-normalize.css" />
+  <link rel="stylesheet" href="styles/events-styles.css" />
+  
+<script src="jquery-3.7.1.min.js"></script>
+<script>
+(function ensureJQ(){
+  if (typeof window.jQuery === 'undefined') {
+    console.warn('[Dev Fallback] Local jQuery not found. Loading CDN for testing only...');
+    var s = document.createElement('script');
+    s.src = 'https://code.jquery.com/jquery-3.7.1.min.js';
+    s.onload = function(){ console.log('CDN jQuery loaded.'); initApp(); };
+    document.head.appendChild(s);
+  } else {
+    initApp();
+  }
+})();
+</script>
+
+  <script>
+  function initApp(){
+    $(function(){ 
+      console.log('jQuery ready — Events init');
+
+      // 1) .click()
+      $('#b1').click(function(){ alert('b1 clicked (.click)'); });
+      // 2) .bind()
+      $('#b2').bind('click', function(){ alert('b2 clicked (.bind)'); });
+      // 3) .on()
+      $('#b3').on('click', function(){ alert('b3 clicked (.on)'); });
+
+      // 4) two buttons with one handler
+      $('#pairA, #pairB').on('click', function(){ alert('pair button clicked (.on single handler)'); });
+
+      // 5) 400x400 div: click / mouseenter / mouseleave — alerts
+      $('.box.big').on('click mouseenter mouseleave', function(e) {
+        console.log('big box event:', e.type);
+        if (e.type === 'click') alert('big box: clicked');
+        if (e.type === 'mouseenter') alert('big box: mouse entered');
+        if (e.type === 'mouseleave') alert('big box: mouse left');
+      });
+
+      // 6) same but update <span> instead of alerts
+      $('.box.medium').on('click mouseenter mouseleave', function(e) {
+        var text = (e.type==='click') ? 'Clicked' : (e.type==='mouseenter' ? 'Entered' : 'Left');
+        $('.status').text(text);
+        console.log('medium box event:', e.type, '->', text);
+      });
+
+      // 7) link prevent default, color red, alert node name
+      $('a.to-mm').on('click', function(e) {
+        e.preventDefault();
+        $(this).css('color', 'red');
+        alert('Triggered by node: ' + e.target.nodeName);
+      });
+
+      // 8) window resize dims
+      function showDims(){
+        var txt = 'Width: ' + $(window).width() + ' | Height: ' + $(window).height();
+        $('.dims').text(txt);
+        console.log('resize ->', txt);
+      }
+      $(window).on('resize', showDims);
+      showDims();
+
+      // 9) focus/blur
+      $('#focusMe').on('focus', function(){ $(this).css('background', '#eee'); });
+      $('#focusMe').on('blur', function(){ $(this).css('background', '#fff'); });
+
+      // 10) form validation
+      $('form').on('submit', function(e) {
+        var ok = true;
+        var nm = $('#nm').val().trim();
+        var em = $('#em').val().trim();
+
+        if(!nm){ ok=false; $('#nm').css('border','2px solid red'); alert('Name is required'); }
+        else { $('#nm').css('border','2px solid green'); }
+
+        if(!em){ ok=false; $('#em').css('border','2px solid red'); alert('Email is required'); }
+        else { $('#em').css('border','2px solid green'); }
+
+        if(!ok) e.preventDefault();
+      });
+    });
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <header><h1>Events Practice — Fixed</h1></header>
+
+    <h2>Tasks 1–3</h2>
+    <div class="demo">
+      <button id="b1">Button b1 (.click)</button>
+      <button id="b2">Button b2 (.bind)</button>
+      <button id="b3">Button b3 (.on)</button>
+    </div>
+
+    <h2>Task 4</h2>
+    <div class="demo">
+      <button id="pairA">Pair A</button>
+      <button id="pairB">Pair B</button>
+    </div>
+
+    <h2>Task 5</h2>
+    <div class="box big">400 x 400</div>
+
+    <h2>Task 6</h2>
+    <div class="box medium"><span class="status">Waiting…</span></div>
+
+    <h2>Task 7</h2>
+    <p><a href="https://modulemedia.com" class="to-mm">Go to modulemedia.com (blocked)</a></p>
+
+    <h2>Task 8</h2>
+    <div class="demo dims">Window size here</div>
+
+    <h2>Task 9</h2>
+    <input type="text" id="focusMe" placeholder="Focus me" />
+
+    <h2>Task 10</h2>
+    <form>
+      <div class="row">
+        <label for="nm">Name</label><br>
+        <input type="text" id="nm">
+      </div>
+      <div class="row">
+        <label for="em">Email</label><br>
+        <input type="text" id="em">
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+
+    <footer>Updated 2025-11-02</footer>
+  </main>
+</body>
+</html>
